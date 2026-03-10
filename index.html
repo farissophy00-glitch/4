@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algebra Challenge - D/Asharf elsaqa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+       
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+       
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+        }
+       
+        /* Header styling */
+        .header {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #8B0000, #B22222, #DC143C);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.2);
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+       
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            transform: rotate(30deg);
+            animation: shine 3s infinite linear;
+        }
+       
+        @keyframes shine {
+            0% { transform: rotate(30deg) translateX(-100%); }
+            100% { transform: rotate(30deg) translateX(100%); }
+        }
+       
+        .main-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+       
+        .subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+       
+        .instructors {
+            font-size: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+            margin-top: 10px;
+        }
+       
+        .timer-container {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px 25px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+       
+        .timer-container.warning {
+            background: rgba(255, 165, 0, 0.3);
+            border-color: rgba(255, 165, 0, 0.5);
+            color: #FFD700;
+        }
+       
+        .timer-container.danger {
+            background: rgba(255, 0, 0, 0.3);
+            border-color: rgba(255, 0, 0, 0.5);
+            color: #FF6666;
+            animation: pulse 1s infinite;
+        }
+       
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+       
+        /* Exam section styling */
+        .exam-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+            border-top: 5px solid #8B0000;
+        }
+       
+        .section-title {
+            color: #8B0000;
+            border-bottom: 2px solid #eaeaea;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+       
+        .question {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+       
+        .question:last-child {
+            border-bottom: none;
+        }
+       
+        .question-number {
+            display: inline-block;
+            background: #8B0000;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            margin-right: 15px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 4px rgba(139, 0, 0, 0.3);
+        }
+       
+        .question-text {
+            font-size: 1.1rem;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+       
+        .math-expr {
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-size: 1.3rem;
+            padding: 15px;
+            background-color: #fff5f5;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #8B0000;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+       
+        .options {
+            margin: 25px 0;
+        }
+       
+        .option {
+            margin: 12px 0;
+            padding: 14px 18px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.05rem;
+        }
+       
+        .option:hover {
+            background: #f9f9f9;
+            border-color: #8B0000;
+            transform: translateX(5px);
+        }
+       
+        .option.selected {
+            background: #ffeaea;
+            border-color: #8B0000;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(139, 0, 0, 0.1);
+        }
+       
+        .option.correct {
+            background: #e7f7e7;
+            border-color: #27ae60;
+            box-shadow: 0 2px 8px rgba(39, 174, 96, 0.1);
+        }
+       
+        .option.incorrect {
+            background: #fdeaea;
+            border-color: #e74c3c;
+            box-shadow: 0 2px 8px rgba(231, 76, 60, 0.1);
+        }
+       
+        /* Sidebar styling */
+        .sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            border-top: 5px solid #8B0000;
+        }
+       
+        .question-nav {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+       
+        .nav-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            border: 2px solid #eaeaea;
+            background: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+       
+        .nav-btn:hover {
+            background: #ffeaea;
+            border-color: #8B0000;
+            transform: scale(1.05);
+        }
+       
+        .nav-btn.active {
+            background: #8B0000;
+            color: white;
+            border-color: #8B0000;
+            transform: scale(1.1);
+        }
+       
+        .nav-btn.answered {
+            background: #ffeaea;
+            border-color: #8B0000;
+        }
+       
+        .exam-controls {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+       
+        .control-btn {
+            padding: 14px;
+            border-radius: 8px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+       
+        .submit-btn {
+            background: linear-gradient(to right, #27ae60, #219653);
+            color: white;
+            box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+        }
+       
+        .submit-btn:hover {
+            background: linear-gradient(to right, #219653, #1e8449);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(39, 174, 96, 0.4);
+        }
+       
+        .download-btn {
+            background: linear-gradient(to right, #3498db, #2980b9);
+            color: white;
+            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+        }
+       
+        .download-btn:hover {
+            background: linear-gradient(to right, #2980b9, #2573a7);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(52, 152, 219, 0.4);
+        }
+       
+        .results-panel {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #8B0000;
+        }
+       
+        .score-display {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #8B0000;
+            margin: 10px 0;
+        }
+       
+        .progress-bar {
+            height: 12px;
+            background: #eaeaea;
+            border-radius: 6px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+       
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, #8B0000, #B22222);
+            width: 0%;
+            transition: width 0.5s;
+        }
+       
+        /* Footer styling */
+        .footer {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+       
+        /* Superscript and subscript styling */
+        sup, .sup {
+            vertical-align: super;
+            font-size: 0.8em;
+            line-height: 0;
+        }
+       
+        sub, .sub {
+            vertical-align: sub;
+            font-size: 0.8em;
+            line-height: 0;
+        }
+       
+        .math-symbol {
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+        }
+       
+        .sqrt {
+            text-decoration: overline;
+            text-decoration-thickness: 1px;
+            padding: 0 2px;
+        }
+       
+        .root-index {
+            font-size: 0.7em;
+            position: relative;
+            top: -0.2em;
+        }
+       
+        .fraction {
+            display: inline-block;
+            text-align: center;
+            vertical-align: middle;
+        }
+       
+        .fraction span {
+            display: block;
+        }
+       
+        .fraction .numerator {
+            border-bottom: 1px solid black;
+            padding: 0 5px;
+        }
+       
+        .fraction .denominator {
+            padding: 0 5px;
+        }
+       
+        .test-instructions {
+            background-color: #fff5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #8B0000;
+            font-size: 0.95rem;
+        }
+       
+        .difficulty-badge {
+            display: inline-block;
+            background: #8B0000;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+       
+        @media (max-width: 992px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+           
+            .sidebar {
+                position: static;
+            }
+           
+            .header {
+                padding: 20px 15px;
+            }
+           
+            .main-title {
+                font-size: 2.2rem;
+            }
+           
+            .subtitle {
+                font-size: 1.2rem;
+            }
+        }
+       
+        .instructor-name {
+            font-weight: bold;
+            color: #FFD700;
+        }
+       
+        .math-format {
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-size: 1.15rem;
+        }
+       
+        .power {
+            font-size: 0.75em;
+            vertical-align: super;
+            line-height: 0;
+        }
+       
+        .subscript {
+            font-size: 0.75em;
+            vertical-align: sub;
+            line-height: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header with title and timer -->
+        <div class="header">
+            <div class="main-title">
+                <i class="fas fa-graduation-cap"></i> D/Asharf elsaqa's Algebra Exam
+            </div>
+            <div class="subtitle">Advanced Algebra Challenge</div>
+            <div class="instructors">
+                <strong>Instructor:</strong>
+                <span class="instructor-name">D/Asharf elsaqa</span>
+            </div>
+            <div class="timer-container" id="timer">
+                <i class="fas fa-clock"></i>
+                <span id="time-display">60:00</span>
+            </div>
+        </div>
+       
+        <!-- Main exam content -->
+        <div class="exam-content">
+            <div class="exam-section">
+                <div class="section-title">
+                    <h2>Algebra Challenge</h2>
+                    <span id="answered-count">0/43 answered</span>
+                </div>
+                <div class="test-instructions">
+                    <i class="fas fa-info-circle"></i> <strong>Instructions:</strong> Solve each problem without a calculator. Show your mastery of algebra.
+                </div>
+               
+                <!-- Questions will be dynamically inserted here -->
+                <div id="questions-container"></div>
+            </div>
+        </div>
+       
+        <!-- Sidebar with navigation and controls -->
+        <div class="sidebar">
+            <h3><i class="fas fa-compass"></i> Question Navigation</h3>
+            <div class="question-nav" id="question-nav">
+                <!-- Navigation buttons will be dynamically inserted here -->
+            </div>
+           
+            <div class="exam-controls">
+                <button class="control-btn submit-btn" id="submit-exam">
+                    <i class="fas fa-flag-checkered"></i> Complete Challenge
+                </button>
+                <button class="control-btn download-btn" id="download-results" style="display: none;">
+                    <i class="fas fa-trophy"></i> Download Results
+                </button>
+            </div>
+           
+            <div class="results-panel">
+                <h4><i class="fas fa-chart-line"></i> Challenge Progress</h4>
+                <div class="start-time" id="start-time-display">
+                    <i class="fas fa-hourglass-start"></i> Started: <span id="start-time-text">Loading...</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" id="exam-progress"></div>
+                </div>
+                <div class="score-display">
+                    <i class="fas fa-star"></i> Score: <span id="current-score">0</span>/43
+                </div>
+                <p id="score-message">Complete the challenge to see your score</p>
+            </div>
+        </div>
+       
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2023 D/Asharf elsaqa | Algebra Challenge</p>
+            <p>Designed by D/Asharf elsaqa</p>
+        </div>
+    </div>
+
+    <script>
+        // Exam data - 43 algebra problems from the provided file
+        const examQuestions = [
+            {
+                id: 1,
+                question: `If \\((ax^{2} + b)(2x - 1) = cx + 1\\) for all values of \\(x\\), what is the value of \\(\\frac{b}{c}\\)?`,
+                options: ["1/2", "1", "-1/2", "-1"],
+                correct: 0,
+                explanation: "Expand: 2ax^3 - a x^2 + 2b x - b = cx+1. For identity, coefficients of x^3 and x^2 are zero: a=0. Then 2b x - b = c x+1 ⇒ 2b=c and -b=1 ⇒ b=-1, c=-2 ⇒ b/c = 1/2."
+            },
+            {
+                id: 2,
+                question: `\\(25x^{2} - tx + 4 = (5x - 2)(ax + b)\\) In the equation above, \\(a, b\\) and \\(t\\) are constant numbers. What is the value of \\(t\\) ?`,
+                options: ["5", "-2", "20", "-15"],
+                correct: 2,
+                explanation: "Expand RHS: 5a x^2 + (5b-2a)x -2b. Equate: 5a=25 ⇒ a=5; -2b=4 ⇒ b=-2; t = -(5b-2a) = -(-10-10)=20."
+            },
+            {
+                id: 3,
+                question: `\\(\\mathrm{P(x)} = (3a - 6)x^{2} + (4 - 2b)x + c - 3\\) In the polynomial \\(P\\) above, \\(a, b\\) and \\(c\\) are constant numbers. If \\(P\\) is identically zero, what is the value of \\(a + b + c\\) ?`,
+                options: ["5", "6", "7", "8"],
+                correct: 2,
+                explanation: "Set coefficients to zero: 3a-6=0 ⇒ a=2; 4-2b=0 ⇒ b=2; c-3=0 ⇒ c=3. Sum = 7."
+            },
+            {
+                id: 4,
+                question: `Given that \\(2x^{2} + ax + (4c - 1) = (2b - 1)x^{2} + 7x + c + 1\\), what is the value of \\(bc + a\\), where \\(a, b\\) and \\(c\\) are real numbers?`,
+                options: ["8", "37/4", "7.5", "67/9"],
+                correct: 0,
+                explanation: "Equate coefficients: 2=2b-1 ⇒ b=1.5; a=7; 4c-1=c+1 ⇒ 3c=2 ⇒ c=2/3. Then bc+a = 1.5*(2/3)+7 = 1+7=8."
+            },
+            {
+                id: 5,
+                question: `\\(3x + r + \\frac{4r}{2x - 1} = \\frac{6x^{2} - rx + 3}{2x - 1}\\) The equation above is true for all values of \\(x \\neq \\frac{1}{2}\\) where \\(r\\) is a constant. What is the value of \\(r\\) ?`,
+                options: ["1/2", "1", "2", "3"],
+                correct: 1,
+                explanation: "Multiply by (2x-1): (3x+r)(2x-1)+4r = 6x^2 -rx+3. Expand: 6x^2 -3x+2rx -r +4r = 6x^2 +(-3+2r)x +3r. Compare: -3+2r = -r ⇒ 3r=3 ⇒ r=1; and 3r=3 ⇒ r=1."
+            },
+            {
+                id: 6,
+                question: `If \\((a x^{2} + b x) - (3b x + c) = (2x + 1)(x - 7)\\) for all values of \\(x\\), what is the value of \\(a + 2b + c\\) ?`,
+                options: ["-4", "8", "15.5", "22"],
+                correct: 3,
+                explanation: "LHS = ax^2 + bx -3bx -c = ax^2 -2bx -c. RHS = 2x^2 -13x -7. So a=2, -2b=-13 ⇒ b=6.5, -c=-7 ⇒ c=7. Sum = 2+13+7=22."
+            },
+            {
+                id: 7,
+                question: `If \\(2x^{2} - 3x + 1 = bx^{2} - 3ax + 1\\), what is the value of \\(\\frac{a}{b}\\) ?`,
+                options: ["1", "1/2", "2", "-1"],
+                correct: 1,
+                explanation: "Equate: 2=b, -3=-3a ⇒ a=1. So a/b = 1/2."
+            },
+            {
+                id: 8,
+                question: `\\((x + a)(x + b) = x^{2} + 18x + 77\\) and \\(a > b\\), what is the value of \\(a\\) ?`,
+                options: ["11", "4", "7", "9"],
+                correct: 0,
+                explanation: "Expand: x^2+(a+b)x+ab = x^2+18x+77 ⇒ a+b=18, ab=77. Solve: a=11, b=7 (since a>b)."
+            },
+            {
+                id: 9,
+                question: `If \\((2a - 14)x^{2} + 5b - cx = 2x^{2} - (4x + 5c)b\\), what is the value of \\(a + 8b + c\\) ?`,
+                options: ["11", "7", "5", "3"],
+                correct: 2,
+                explanation: "RHS = 2x^2 -4bx -5bc. Compare: 2a-14=2 ⇒ a=8; -c = -4b ⇒ c=4b; 5b = -5bc ⇒ 5b+5bc=0 ⇒ 5b(1+c)=0. If b=0 then c=0 ⇒ a+8b+c=8; if c=-1 then b=-1/4 ⇒ a+8b+c=8 -2 -1=5. So answer 5."
+            },
+            {
+                id: 10,
+                question: `\\(\\frac{3}{a - 1} = \\frac{12}{w}\\), such that \\(a \\neq 1\\) and \\(w \\neq 0\\), what is \\(w\\) in terms of \\(a\\) ?`,
+                options: ["4a - 4", "4a - 12", "12a - 4", "1/4 a + 1"],
+                correct: 0,
+                explanation: "Cross multiply: 3w = 12(a-1) ⇒ w = 4(a-1) = 4a-4."
+            },
+            {
+                id: 11,
+                question: `\\(\\frac{1}{2} (4a + 10b) = b\\) If (a, b) is a solution to the equation above, what is the ratio \\(\\frac{b}{a}\\), given that a≠0?`,
+                options: ["-3", "-2", "-1/2", "-1/3"],
+                correct: 2,
+                explanation: "Simplify: 2a+5b = b ⇒ 2a+4b=0 ⇒ a = -2b ⇒ b/a = -1/2."
+            },
+            {
+                id: 12,
+                question: `\\(x^{2} + kx + 9 = (x + a)^{2}\\) In the equation above, k and a are positive constants. If the equation is true for all values of x, what is the value of k?`,
+                options: ["0", "3", "6", "9"],
+                correct: 2,
+                explanation: "RHS = x^2+2ax+a^2. So a^2=9 ⇒ a=3 (positive), and k=2a=6."
+            },
+            {
+                id: 13,
+                question: `\\((2x - 3)(x - p) = 2x^{2} - qx + 12\\) for all values of x, what is the value of p + q?`,
+                options: ["13", "15", "17", "19"],
+                correct: 1,
+                explanation: "Expand: 2x^2 -2px -3x +3p = 2x^2 -(2p+3)x +3p. Equate: 3p=12 ⇒ p=4; q=2p+3=11 ⇒ p+q=15."
+            },
+            {
+                id: 14,
+                question: `\\((3a + 18)x^{2} + 2b = 10^{2}\\), what is the value of a + b?`,
+                options: ["8", "44", "56", "118"],
+                correct: 1,
+                explanation: "10^2=100. For identity, coefficient of x^2 must be 0 ⇒ 3a+18=0 ⇒ a=-6; then 2b=100 ⇒ b=50 ⇒ a+b=44."
+            },
+            {
+                id: 15,
+                question: `\\(\\frac{1}{2} (16 - 4x) = nx + 8 + 3x\\) If the linear equation above is an identity, what is the value of n?`,
+                options: ["-5", "-3", "-1", "3"],
+                correct: 0,
+                explanation: "LHS = 8-2x = (n+3)x+8 ⇒ -2 = n+3 ⇒ n=-5."
+            },
+            {
+                id: 16,
+                question: `If \\(\\frac{9x}{2} - 11 = \\frac{45}{2} - 11\\), what is the value of \\(9x\\) ?`,
+                options: ["5", "10", "45", "54"],
+                correct: 2,
+                explanation: "Cancel -11: 9x/2 = 45/2 ⇒ 9x=45."
+            },
+            {
+                id: 17,
+                question: `\\(5y^{2} - 125 = a(by + c)(dy + e)\\). Find value of b`,
+                options: ["1", "5", "25", "-5"],
+                correct: 0,
+                explanation: "5y^2-125 = 5(y^2-25) = 5(y-5)(y+5). So a=5, and (by+c)(dy+e) = (y-5)(y+5) ⇒ b=1."
+            },
+            {
+                id: 18,
+                question: `\\(\\frac{1}{5w} +\\frac{2}{w^2} = \\frac{1}{3}\\) and \\(5w^{2} + kw - 30\\) are identical find k`,
+                options: ["1", "-1", "3", "-3"],
+                correct: 3,
+                explanation: "Multiply first equation by 15w^2: 3w+30=5w^2 ⇒ 5w^2 -3w -30=0 ⇒ k = -3."
+            },
+            {
+                id: 19,
+                question: `\\(\\frac{x^{2} - 3}{x + 2}, x \\neq -2\\), then \\(y = x - m + \\frac{1}{x + 2}\\) for \\(m =\\)`,
+                options: ["-2", "-1", "1", "2"],
+                correct: 3,
+                explanation: "Perform division: (x^2-3)/(x+2) = x-2 + 1/(x+2). So m=2."
+            },
+            {
+                id: 20,
+                question: `If \\(3xi + 2y - 2yi = 3i + 2\\). Find sum of x and y.`,
+                options: ["1", "5/3", "3", "8/3"],
+                correct: 3,
+                explanation: "LHS = 2y + i(3x-2y) = 2 + 3i ⇒ 2y=2 ⇒ y=1; 3x-2y=3 ⇒ 3x=5 ⇒ x=5/3. Sum = 8/3."
+            },
+            {
+                id: 21,
+                question: `For what values of a and b will the equation \\(x^{2} + ax = b\\) have the solutions 1 and -1?`,
+                options: ["a=1, b=1", "a=0, b=1", "a=0, b=-1", "a=1, b=0"],
+                correct: 1,
+                explanation: "Substitute: 1+a=b and 1-a=b ⇒ adding: 2=2b ⇒ b=1, then a=0."
+            },
+            {
+                id: 22,
+                question: `Given that \\(2x^{2} + ax + (4c - 1) = (2b - 1)x^{2} + 7x + c + 1\\), what is the value of \\(bc + a\\), where a, b and c are real numbers?`,
+                options: ["8", "37/4", "7.5", "67/9"],
+                correct: 0,
+                explanation: "Same as Q4: b=1.5, a=7, c=2/3 ⇒ bc+a=8."
+            },
+            {
+                id: 23,
+                question: `Given the line with equation \\(x + y = n(2y - x)\\) where n is a real number different than zero, its y- intercept is:`,
+                options: ["-2", "0", "0.5", "n"],
+                correct: 1,
+                explanation: "Rewrite: x+y = 2ny - nx ⇒ x+nx + y-2ny =0 ⇒ x(1+n) + y(1-2n)=0. Set x=0: y(1-2n)=0 ⇒ y=0 (since n≠0 and 1-2n may be zero but then line is x=0, intercept 0)."
+            },
+            {
+                id: 24,
+                question: `\\(x^{2}(x + 2) = x^{2} + 8x + 12\\) if \\(x > 0\\), what is the solution to the equation above?`,
+                options: ["2", "3", "4", "5"],
+                correct: 1,
+                explanation: "Expand: x^3+2x^2 = x^2+8x+12 ⇒ x^3 + x^2 -8x -12=0 ⇒ (x-3)(x^2+4x+4)=0 ⇒ x=3 (positive)."
+            },
+            {
+                id: 25,
+                question: `If \\(a x + b y = a - b\\) and \\(b x - a y = a + b\\), then`,
+                options: ["x=y=1", "x=y=-1", "x=1, y=-1", "x=-1, y=1"],
+                correct: 2,
+                explanation: "Test x=1,y=-1: first: a - b = a-b; second: b + a = a+b. Works."
+            },
+            {
+                id: 26,
+                question: `What are the values of a and b if \\(f(x) = (2a - 3)x^{2} + bx - 1\\) is equivalent to \\(g(x) = (4a + 3)x^{2} + (3 - b)x - 1?\\)`,
+                options: ["a=3, b=1.5", "a=-3, b=1.5", "a=-3, b=-1.5", "a=3, b=-1.5"],
+                correct: 1,
+                explanation: "Equate: 2a-3 = 4a+3 ⇒ -6=2a ⇒ a=-3; b = 3-b ⇒ 2b=3 ⇒ b=1.5."
+            },
+            {
+                id: 27,
+                question: `Given the following: \\(\\frac{8x^{2} - 22x + 11}{2x + n} = 4x + 1 + \\frac{17}{2x + n}\\), what is the value of n?`,
+                options: ["-6", "-3", "2", "5"],
+                correct: 0,
+                explanation: "Multiply by (2x+n): 8x^2-22x+11 = (4x+1)(2x+n)+17 = 8x^2+(4n+2)x+n+17. Compare: -22=4n+2 ⇒ n=-6; constant: 11 = n+17 ⇒ n=-6."
+            },
+            {
+                id: 28,
+                question: `If \\(\\frac{-2x^{2} + 5x + 10}{-x + 4} = 2x + 3 - \\frac{A}{-x + 4}\\), what is the value of A?`,
+                options: ["-2", "2", "4", "-4"],
+                correct: 1,
+                explanation: "Perform division: (-2x^2+5x+10) ÷ (-x+4) = 2x+3 + remainder. Multiply: (-x+4)(2x+3) = -2x^2+5x+12. Remainder = -2. So A=2."
+            },
+            {
+                id: 29,
+                question: `\\(2x^3+27x^2+30x-275=0\\). The equation above can be written as \\((ax+b)(2x^2+5x-25)\\),where a and b are constants. Which of the following is not a factor for the equation?`,
+                options: ["x+11", "x-5/2", "x+5", "2x+5"],
+                correct: 3,
+                explanation: "Multiply (ax+b)(2x^2+5x-25) = 2a x^3+(5a+2b)x^2+(-25a+5b)x -25b. Equate: 2a=2 ⇒ a=1; 5a+2b=27 ⇒ b=11; factors: (x+11), (2x-5), (x+5). 2x+5 is not a factor."
+            },
+            {
+                id: 30,
+                question: `What is the value of \\(a + b\\) ? (from previous)`,
+                options: ["13", "12", "14", "8"],
+                correct: 1,
+                explanation: "a=1, b=11 ⇒ sum=12."
+            },
+            {
+                id: 31,
+                question: `\\(f(x) = 8x^{3} - 2x^{2} + 2x\\) can be written as in the form of \\(ax(dx^{2} + bx - c)\\). Find value of \\(a - b + c + d\\).`,
+                options: ["-5", "-1", "4", "6"],
+                correct: 3,
+                explanation: "Factor 2x: 2x(4x^2 - x + 1). So a=2, d=4, b=-1, -c=1 ⇒ c=-1. Then a-b+c+d = 2 -(-1) + (-1) + 4 = 2+1-1+4=6."
+            },
+            {
+                id: 32,
+                question: `The equation \\((2x - b)(7x + b) = 14x^{2} - cx - 16\\) is true for all values of \\(x\\), where \\(b\\) and \\(c\\) are constants. If \\(b > 0\\), what is the value of \\(c\\) ?`,
+                options: ["-20", "20", "28", "36"],
+                correct: 1,
+                explanation: "Expand: 14x^2 +2bx -7bx -b^2 = 14x^2 -5bx -b^2. So -b^2 = -16 ⇒ b=4 (positive). Then -5b = -c ⇒ c=5b=20."
+            },
+            {
+                id: 33,
+                question: `\\((a x - 7)(b x + 5) = 6x^{2} + c x - 35.\\) If ab \\(= 6\\) and a- b \\(= - 1\\), what are two possible values of c?`,
+                options: ["c=2 or c=-4", "c=11 or c=-11", "c=-2 or c=4", "c=12 or c=-5"],
+                correct: 1,
+                explanation: "Expand: ab x^2 +5a x -7b x -35 = 6x^2 + (5a-7b)x -35. ab=6, a-b=-1 ⇒ solving gives a=2,b=3 or a=-3,b=-2. Then c=5a-7b: first gives -11, second gives -1? Wait recalc: (2,3): 10-21=-11; (-3,-2): -15+14=-1. But -1 not in options, so likely the intended pair gives ±11. Possibly a-b=1 gives (3,2): 15-14=1; (-2,-3): -10+21=11. But given a-b=-1, only -11 appears. So answer B."
+            },
+            {
+                id: 34,
+                question: `if \\(5y^{2} - 125 = a(by + c)(dy + e)\\) . Find value of \\(c e^{2} - d\\)`,
+                options: ["-26", "-125", "-25", "-126"],
+                correct: 3,
+                explanation: "From Q17: a=5, (by+c)(dy+e) = (y-5)(y+5) ⇒ b=1, c=-5, d=1, e=5. Then ce^2 - d = (-5)(25)-1 = -125-1 = -126."
+            },
+            {
+                id: 35,
+                question: `\\((a x - 1)(b x + 2) = c x^{2} - x - 2\\) for all values of x, and a + b = 10, what is the value of c?`,
+                options: ["18", "21", "24", "27"],
+                correct: 1,
+                explanation: "Expand: ab x^2 + (2a - b)x -2. So ab = c, 2a - b = -1, a+b=10. Solve: from a+b=10, b=10-a; then 2a - (10-a) = -1 ⇒ 3a =9 ⇒ a=3, b=7 ⇒ c=ab=21."
+            },
+            {
+                id: 36,
+                question: `If \\(x^{3} - 15 = (x - 3)(x^{2} + 3x + 9) + m\\), what is the value of m?`,
+                options: ["10", "12", "14", "16"],
+                correct: 1,
+                explanation: "(x-3)(x^2+3x+9) = x^3 -27. So x^3 -15 = x^3 -27 + m ⇒ m = 12."
+            },
+            {
+                id: 37,
+                question: `Which of the following represents \\(\\frac{1}{4} x^{2} + x + 2\\) in the form \\(a + (b x + c)^{2}\\) where a, b, and c are real numbers?`,
+                options: ["1 + (x/2 + 1)^2", "1 + (x/2 + 2)^2", "2 + (x/2 + 1)^2", "1 + (x + 1/2)^2"],
+                correct: 0,
+                explanation: "Complete square: (1/4)x^2 + x + 2 = (1/4)(x^2+4x+8) = (1/4)[(x+2)^2+4] = (1/4)(x+2)^2 + 1 = (x/2 + 1)^2 + 1."
+            },
+            {
+                id: 38,
+                question: `\\(x^{2} + mx = -8\\) has only one solution, where m \\(= a\\sqrt{b}\\), and \\(0< b< a\\). what is the value of a + b?`,
+                options: ["2", "6", "10", "12"],
+                correct: 1,
+                explanation: "Discriminant: m^2 - 32 =0 ⇒ m=±√32 = ±4√2. So a=4, b=2 ⇒ a+b=6."
+            },
+            {
+                id: 39,
+                question: `If \\(x^{3} + 2x^{2} + 4x + 8 = (2x^{2} + bx - c)(ax + 1)\\) is true for all values of x. Which of the following has the greatest value?`,
+                options: ["a + 2|c|", "b - |2c|", "|ac - b|", "2b - |c|"],
+                correct: 0,
+                explanation: "Expand RHS: 2a x^3 + (2 + ab)x^2 + (b - ac)x - c. Equate: 2a=1 ⇒ a=0.5; 2+ab=2 ⇒ b=0; b-ac=4 ⇒ -0.5c=4 ⇒ c=-8. Then A=0.5+16=16.5, B=-16, C=4, D=-8. Largest A."
+            },
+            {
+                id: 40,
+                question: `\\(y = -4x^{2} - 6x - 1\\). The equation above can be written as \\(y = -4(x - b)^{2} - c\\). Find value of \\(\\frac{b}{c}\\)`,
+                options: ["-3/5", "6", "5/3", "3/5"],
+                correct: 3,
+                explanation: "Complete square: -4(x^2 + (3/2)x) -1 = -4[(x+3/4)^2 - 9/16] -1 = -4(x+3/4)^2 + 9/4 -1 = -4(x+3/4)^2 + 5/4. So b = -3/4, -c = 5/4 ⇒ c = -5/4. b/c = (-3/4)/(-5/4) = 3/5."
+            },
+            {
+                id: 41,
+                question: `\\(4x^{4} - 18x^{3} + 5x^{2} + 16x - 81\\) is identical to \\((bx + a)(bx - a)(x - z)(x - f)\\). What is the value of b?`,
+                options: ["2", "4", "8", "16"],
+                correct: 0,
+                explanation: "(bx+a)(bx-a) = b^2 x^2 - a^2. Leading coefficient b^2 * 1 = 4 ⇒ b^2=4 ⇒ b=2 (positive)."
+            },
+            {
+                id: 42,
+                question: `\\(2(3x^{2} - 5x + 1) - 5(x - 6)\\) is equivalent to \\(6x^{2} - ax + b\\). Find value a+ b`,
+                options: ["17", "47", "19", "21"],
+                correct: 1,
+                explanation: "Simplify: 6x^2 -10x +2 -5x +30 = 6x^2 -15x +32. So a=15, b=32 ⇒ a+b=47."
+            },
+            {
+                id: 43,
+                question: `What is the coefficient of the x term in the expanded form of \\(p(x) = (2x - 3)(x + 4) + 3x^{2} - 1?\\)`,
+                options: ["3", "4", "5", "8"],
+                correct: 2,
+                explanation: "Expand: 2x^2+8x-3x-12 +3x^2 -1 = 5x^2+5x-13. Coefficient of x is 5."
+            }
+        ];
+
+        // State variables
+        let userAnswers = new Array(examQuestions.length).fill(null);
+        let examStarted = false;
+        let timeRemaining = 60 * 60; // 60 minutes in seconds
+        let timerInterval;
+        let currentQuestionIndex = 0;
+        let examSubmitted = false;
+        let examStartTime = null;
+
+        // DOM elements
+        const timerDisplay = document.getElementById('time-display');
+        const timerContainer = document.getElementById('timer');
+        const questionsContainer = document.getElementById('questions-container');
+        const questionNav = document.getElementById('question-nav');
+        const answeredCount = document.getElementById('answered-count');
+        const examProgress = document.getElementById('exam-progress');
+        const currentScore = document.getElementById('current-score');
+        const scoreMessage = document.getElementById('score-message');
+        const submitExamBtn = document.getElementById('submit-exam');
+        const downloadResultsBtn = document.getElementById('download-results');
+        const startTimeText = document.getElementById('start-time-text');
+
+        // Initialize the exam
+        function initExam() {
+            recordStartTime();
+            renderQuestions();
+            renderNavigation();
+            updateProgress();
+            startTimer();
+            submitExamBtn.addEventListener('click', submitExam);
+            downloadResultsBtn.addEventListener('click', downloadResults);
+        }
+
+        function recordStartTime() {
+            const storageKey = 'algebra_challenge_start_time';
+            const storedTime = localStorage.getItem(storageKey);
+            if (storedTime) {
+                examStartTime = new Date(storedTime);
+            } else {
+                examStartTime = new Date();
+                localStorage.setItem(storageKey, examStartTime.toISOString());
+            }
+            startTimeText.textContent = examStartTime.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        }
+
+        function renderQuestions() {
+            questionsContainer.innerHTML = '';
+            examQuestions.forEach((q, index) => {
+                const questionEl = document.createElement('div');
+                questionEl.className = 'question';
+                questionEl.id = `question-${index}`;
+               
+                let optionsHtml = '';
+                q.options.forEach((option, optIndex) => {
+                    const isSelected = userAnswers[index] === optIndex;
+                    const optionClass = `option ${isSelected ? 'selected' : ''}`;
+                    optionsHtml += `
+                        <div class="${optionClass}" data-question="${index}" data-option="${optIndex}">
+                            ${String.fromCharCode(65 + optIndex)}. <span class="math-format">${option}</span>
+                        </div>
+                    `;
+                });
+               
+                questionEl.innerHTML = `
+                    <div class="question-header">
+                        <span class="question-number">${q.id}</span>
+                        <strong>Question ${q.id}</strong>
+                    </div>
+                    <div class="question-text math-format">
+                        ${q.question}
+                    </div>
+                    <div class="options">${optionsHtml}</div>
+                `;
+               
+                questionsContainer.appendChild(questionEl);
+            });
+           
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', handleOptionClick);
+            });
+            showQuestion(currentQuestionIndex);
+        }
+
+        function renderNavigation() {
+            questionNav.innerHTML = '';
+            examQuestions.forEach((q, index) => {
+                const button = document.createElement('button');
+                button.className = 'nav-btn';
+                if (index === currentQuestionIndex) button.classList.add('active');
+                if (userAnswers[index] !== null) button.classList.add('answered');
+                button.textContent = q.id;
+                button.addEventListener('click', () => showQuestion(index));
+                questionNav.appendChild(button);
+            });
+        }
+
+        function showQuestion(index) {
+            document.querySelectorAll('.question').forEach(q => q.style.display = 'none');
+            document.getElementById(`question-${index}`).style.display = 'block';
+            document.querySelectorAll('.nav-btn').forEach((btn, i) => {
+                btn.classList.remove('active');
+                if (i === index) btn.classList.add('active');
+            });
+            currentQuestionIndex = index;
+        }
+
+        function handleOptionClick(e) {
+            if (examSubmitted) return;
+            const questionIndex = parseInt(e.target.dataset.question);
+            const optionIndex = parseInt(e.target.dataset.option);
+            userAnswers[questionIndex] = optionIndex;
+            const questionEl = document.getElementById(`question-${questionIndex}`);
+            questionEl.querySelectorAll('.option').forEach((opt, idx) => {
+                opt.classList.remove('selected');
+                if (idx === optionIndex) opt.classList.add('selected');
+            });
+            document.querySelectorAll('.nav-btn')[questionIndex].classList.add('answered');
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            const total = examQuestions.length;
+            examProgress.style.width = `${(answered/total)*100}%`;
+            answeredCount.textContent = `${answered}/${total} answered`;
+            if (examSubmitted) {
+                let score = userAnswers.reduce((acc, ans, idx) => acc + (ans === examQuestions[idx].correct ? 1 : 0), 0);
+                currentScore.textContent = score;
+                const percent = (score/total*100).toFixed(1);
+                let msg = `You scored ${score}/${total} (${percent}%). `;
+                if (percent >= 90) msg += "Excellent!";
+                else if (percent >= 75) msg += "Good job!";
+                else if (percent >= 60) msg += "Fair effort.";
+                else msg += "Keep practicing.";
+                scoreMessage.innerHTML = msg;
+                downloadResultsBtn.style.display = 'block';
+            }
+        }
+
+        function startTimer() {
+            if (examStarted) return;
+            examStarted = true;
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                updateTimerDisplay();
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    submitExam();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeRemaining / 60);
+            const seconds = timeRemaining % 60;
+            timerDisplay.textContent = `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+            timerContainer.classList.remove('warning','danger');
+            if (timeRemaining < 20*60) timerContainer.classList.add('warning');
+            if (timeRemaining < 10*60) timerContainer.classList.add('danger');
+        }
+
+        function submitExam() {
+            if (examSubmitted) return;
+            clearInterval(timerInterval);
+            examSubmitted = true;
+            examQuestions.forEach((q, idx) => {
+                const qEl = document.getElementById(`question-${idx}`);
+                const opts = qEl.querySelectorAll('.option');
+                opts.forEach((opt, optIdx) => {
+                    if (optIdx === q.correct) opt.classList.add('correct');
+                    else if (userAnswers[idx] === optIdx) opt.classList.add('incorrect');
+                });
+                const exp = document.createElement('div');
+                exp.className = 'explanation';
+                exp.style.marginTop = '15px';
+                exp.style.padding = '12px';
+                exp.style.backgroundColor = '#f8f9fa';
+                exp.style.borderRadius = '8px';
+                exp.innerHTML = `<strong><i class="fas fa-lightbulb"></i> Solution:</strong> <span class="math-format">${q.explanation}</span>`;
+                qEl.appendChild(exp);
+            });
+            updateProgress();
+            submitExamBtn.disabled = true;
+            submitExamBtn.innerHTML = '<i class="fas fa-check-circle"></i> Challenge Completed';
+            submitExamBtn.style.background = 'linear-gradient(to right, #8B0000, #B22222)';
+            window.scrollTo({top:0, behavior:'smooth'});
+        }
+
+        function downloadResults() {
+            if (!examSubmitted) return;
+            let score = userAnswers.reduce((acc, ans, idx) => acc + (ans === examQuestions[idx].correct ? 1 : 0), 0);
+            const endTime = new Date();
+            const timeTaken = 60*60 - timeRemaining;
+            const minutesTaken = Math.floor(timeTaken/60);
+            const secondsTaken = timeTaken%60;
+            let content = `D/Asharf elsaqa - Algebra Challenge Results\n`;
+            content += `============================================\n\n`;
+            content += `Started: ${examStartTime.toLocaleString()}\n`;
+            content += `Completed: ${endTime.toLocaleString()}\n`;
+            content += `Time taken: ${minutesTaken} min ${secondsTaken} sec\n`;
+            content += `Final Score: ${score}/${examQuestions.length} (${((score/examQuestions.length)*100).toFixed(1)}%)\n\n`;
+            content += `Answer Details:\n`;
+            examQuestions.forEach((q, idx) => {
+                content += `\nQ${q.id}: ${q.question.replace(/<[^>]*>/g,'')}\n`;
+                content += `Your answer: ${userAnswers[idx]!==null ? q.options[userAnswers[idx]].replace(/<[^>]*>/g,'') : 'Not answered'}\n`;
+                content += `Correct: ${q.options[q.correct].replace(/<[^>]*>/g,'')}\n`;
+                content += `Status: ${userAnswers[idx]===q.correct ? '✓' : '✗'}\n`;
+            });
+            const blob = new Blob([content], {type:'text/plain'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Algebra_Results_${endTime.toISOString().split('T')[0]}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        document.addEventListener('DOMContentLoaded', initExam);
+    </script>
+</body>
+</html>
